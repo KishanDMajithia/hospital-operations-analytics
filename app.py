@@ -137,6 +137,28 @@ def apply_visual_style() -> None:
             color: #475569 !important;
             fill: #475569 !important;
         }
+        [data-testid="stSidebar"] [data-testid="stDateInputField"],
+        [data-testid="stSidebar"] [data-testid="stDateInputField"] *,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] [role="spinbutton"] {
+            color: #152D43 !important;
+            -webkit-text-fill-color: #152D43 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Open"],
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Clear all"] {
+            color: #475569 !important;
+            background: transparent !important;
+            border: 0 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Open"] svg,
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Clear all"] svg,
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Open"] svg path,
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Clear all"] svg path {
+            color: #475569 !important;
+            fill: #475569 !important;
+            opacity: 1 !important;
+        }
         [data-testid="stSidebar"] button {
             background: rgba(255,255,255,.10);
             border: 1px solid rgba(255,255,255,.22);
