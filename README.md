@@ -91,17 +91,3 @@ This writes `verified_metrics.csv`, `data_quality_test_results.csv`, and `encoun
 
 For an immediate, dependency-light preview, run `python generate_preview.py` and open `outputs/dashboard_preview.html`.
 
-## Suggested GitHub workflow
-
-1. Create an empty public GitHub repository named `hospital-operations-revenue-analytics`.
-2. Copy this project into it, run the audit and dashboard, and add three dashboard screenshots under `screenshots/`.
-3. Commit the SQL, documentation, source CSVs (synthetic only), output summaries and screenshots. Do not commit `.venv`, passwords or real health data.
-4. Pin the repository to your GitHub profile and link it in the CV project heading.
-
-## CV bullets after you complete the dashboard
-
-- Modelled 660 rows across five relational healthcare tables covering 50 patients, 10 doctors and 200 each of appointments, treatments and bills; defined governed operational, patient and collections KPIs with explicit numerator, denominator and exclusion rules.
-- Developed 15 MySQL analyses and validation checks that detected 154 treatments and bills linked to non-completed appointments, preventing ₹427K of logically invalid billed value from distorting revenue reporting.
-- Built a three-page Power BI dashboard for completion, no-show, cancellation, doctor workload, collections and data quality, with branch- and specialty-level drill-downs and an encounter exception queue.
-
-Do not claim “built Power BI dashboard” until the `.pbix` and screenshots are complete. Until then, say “designed” or “building.”
