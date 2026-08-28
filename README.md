@@ -1,57 +1,182 @@
 # Hospital Operations & Revenue Analytics
 
-Portfolio project using **MySQL, Power BI, Python/Streamlit and Excel-compatible CSVs** to analyse 660 rows across five connected hospital tables: 50 patients, 10 doctors, and 200 each of appointments, treatments and bills.
+An end-to-end analytics project that follows the patient journey from appointment booking to treatment and payment. It combines operational, financial and data-quality reporting so decision-makers can distinguish raw billing totals from valid completed encounters.
 
-> Dataset note: this is synthetic portfolio data, not real patient data. The analysis covers calendar year 2023.
+## Live dashboard
 
-## Executive finding
+**[Open the interactive Streamlit dashboard](https://hospital-operations-analytics-jbvgzdzk4kkw4sfzkl9pc3.streamlit.app/)**
 
-The raw financial totals are not decision-safe. **154 of 200 treatments and bills are linked to appointments that were not completed.** These records account for **₹427,149.39 (77.5%)** of the ₹551,249.85 raw billed value. The project therefore separates raw reconciliation metrics from governance-safe metrics based on completed, internally consistent encounters.
+The dashboard covers 12 months of hospital activity and supports automatic filtering by date, branch, specialisation and doctor.
 
-| Metric | Verified result |
+## Business problem
+
+Hospital activity is stored across separate patient, doctor, appointment, treatment and billing records. Reporting directly from the billing table can overstate meaningful financial performance when treatments or bills are linked to appointments that were not completed.
+
+This project addresses three questions:
+
+1. Where are appointment completion, no-show and cancellation gaps occurring?
+2. What revenue remains after applying encounter-validity rules?
+3. Which records require investigation before they are used for reporting?
+
+## Dashboard preview
+
+### Operations
+
+Tracks appointment conversion, monthly status movement, branch workload and doctor-level operational performance.
+
+![Operations dashboard](assets/operations-dashboard.jpg)
+
+### Revenue
+
+Separates raw billing totals from valid-encounter KPIs and analyses billed value, collections, appointment status and treatment mix.
+
+![Revenue dashboard](assets/revenue-dashboard.jpg)
+
+### Data Quality
+
+Shows the strict validation pass rate, invalid billed value, rule failures and a record-level exception queue.
+
+![Data Quality dashboard](assets/data-quality-dashboard.jpg)
+
+## Key findings
+
+| Finding | Verified result |
 |---|---:|
-| Completion / no-show / cancellation | 23.0% / 26.0% / 25.5% |
-| Raw billed / paid / collection | ₹551,249.85 / ₹173,424.90 / 31.5% |
-| Valid billed / paid / collection | ₹124,100.46 / ₹31,063.27 / 25.0% |
-| Non-completed encounters with treatment and bill | 154 of 200 |
-| Orphans / cost mismatches / patient mismatches | 0 / 0 / 0 |
+| Appointment completion rate | 23.0% |
+| No-show rate | 26.0% |
+| Cancellation rate | 25.5% |
+| Encounters passing every validation rule | 46 of 200 |
+| Treatments and bills linked to non-completed appointments | 154 |
+| Raw billed value | ₹551,249.85 |
+| Valid billed value | ₹124,100.46 |
+| Invalid-status billed value | ₹427,149.39 |
+| Orphan, patient, cost and date mismatches | 0 |
+
+The primary data-quality issue is not a broken relationship or mismatched amount. All 154 failed encounters are linked to appointments marked Scheduled, Cancelled or No-show rather than Completed.
+
+## Solution architecture
+
+```mermaid
+flowchart TD
+    A[Raw hospital CSVs] --> B[Python audit pipeline]
+    A --> C[MySQL staging layer]
+    C --> D[Governed relational tables]
+    D --> E[SQL business analysis]
+    B --> F[Streamlit dashboard]
+    B --> G[Validation outputs]
+```
 
 ## Data model
 
 ```mermaid
 erDiagram
     PATIENTS ||--o{ APPOINTMENTS : books
-    DOCTORS ||--o{ APPOINTMENTS : attends
+    DOCTORS ||--o{ APPOINTMENTS : handles
     APPOINTMENTS ||--o| TREATMENTS : produces
     TREATMENTS ||--o| BILLING : generates
     PATIENTS ||--o{ BILLING : charged_to
 ```
 
-The direct Patient→Billing relationship is useful for validation but should not create an active ambiguous filter route in Power BI.
+The model uses primary keys, foreign keys, typed dates and times, decimal financial values and controlled status fields. A governed encounter is valid only when it has a completed appointment, treatment and bill with matching patient, date and financial values.
 
-## Run the immediate dashboard for free
+## Analytical coverage
 
-Install Python 3.11+ and use a terminal in this folder:
+- Appointment completion, no-show, cancellation and scheduling trends
+- Branch, specialisation and doctor workload comparisons
+- Raw versus valid billed, paid and outstanding value
+- Collection performance and payment-status mix
+- Treatment mix for valid encounters
+- Orphan, patient, cost, date and appointment-status validation
+- Record-level exception reporting
 
-```bash
-python -m venv .venv
+The SQL layer contains 15 business analyses using joins, CTEs, window functions, conditional aggregation and validation logic. The dashboard presents 20+ operational, revenue and data-quality KPIs across three pages.
+
+## Technology stack
+
+- **Python and pandas:** ingestion, transformation and validation
+- **Streamlit:** interactive dashboard and filtering
+- **Plotly:** operational, financial and quality visualisations
+- **MySQL and SQL:** staging, governed relational modelling and analysis
+- **Git and GitHub:** version control and project publishing
+- **Streamlit Community Cloud:** public deployment
+
+## Repository structure
+
+```text
+hospital-operations-analytics/
+├── .streamlit/config.toml
+├── assets/
+│   ├── operations-dashboard.jpg
+│   ├── revenue-dashboard.jpg
+│   └── data-quality-dashboard.jpg
+├── data_raw/
+│   ├── appointments.csv
+│   ├── billing.csv
+│   ├── doctors.csv
+│   ├── patients.csv
+│   └── treatments.csv
+├── docs/
+│   ├── BUSINESS_RECOMMENDATIONS.md
+│   ├── KPI_DICTIONARY.md
+│   └── POWER_BI_GUIDE.md
+├── outputs/
+│   ├── dashboard_preview.html
+│   ├── data_quality_test_results.csv
+│   ├── encounter_exceptions.csv
+│   └── verified_metrics.csv
+├── sql_scripts/
+│   ├── 01_create_staging_tables.sql
+│   ├── 02_data_quality_audit.sql
+│   ├── 03_create_final_tables.sql
+│   └── 04_business_analysis.sql
+├── app.py
+├── audit_data.py
+├── generate_preview.py
+├── load_mysql.py
+├── Open_Dashboard.bat
+├── requirements.txt
+└── README.md
 ```
 
-Windows PowerShell:
+## Run locally
+
+Python 3.12 is recommended.
 
 ```powershell
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-streamlit run app.py
+git clone https://github.com/Kruze-13/hospital-operations-analytics.git
+cd hospital-operations-analytics
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-The browser opens a three-page dashboard: Operations, Revenue and Data Quality. No database is required for this demonstration layer.
+Windows users can subsequently launch the dashboard using `Open_Dashboard.bat`.
 
-## Build the MySQL analysis for free
+## Reproduce the data-quality audit
 
-1. Install **MySQL Community Server 8.4 LTS** and **MySQL Workbench** from the official MySQL downloads.
-2. In Workbench, open and run `sql/01_schema.sql`.
-3. With the virtual environment active, set the password only for the current terminal and run the loader:
+```powershell
+python audit_data.py
+```
+
+The audit regenerates:
+
+- `outputs/verified_metrics.csv`
+- `outputs/data_quality_test_results.csv`
+- `outputs/encounter_exceptions.csv`
+
+To regenerate the static no-install preview:
+
+```powershell
+python generate_preview.py
+```
+
+## Optional MySQL workflow
+
+The Streamlit dashboard reads the CSV files directly and does not require a database connection. To reproduce the relational SQL workflow:
+
+1. Run `sql_scripts/01_create_staging_tables.sql` in MySQL Workbench.
+2. Set the credentials only for the current PowerShell session:
 
 ```powershell
 $env:HOSPITAL_DB_USER="root"
@@ -59,35 +184,19 @@ $env:HOSPITAL_DB_PASSWORD="your-local-password"
 python load_mysql.py
 ```
 
-4. Open `sql/02_analysis_queries.sql` in Workbench and run the queries. Never commit a password; the project reads it from an environment variable.
-
-## Build Power BI Desktop for free
-
-Power BI Desktop is free on Windows. Follow [`docs/POWER_BI_GUIDE.md`](docs/POWER_BI_GUIDE.md) to import the CSVs, build the data model, create the audit table and use the supplied DAX. A public web publish is not required: the `.pbix` plus screenshots can be shown in interviews and stored in the repository. Do not upload sensitive data to Power BI Service.
-
-## Repository map
+3. Run the remaining scripts in order:
 
 ```text
-data/raw/                     Five source CSVs
-sql/01_schema.sql             Relational schema and governed encounter-audit view
-sql/02_analysis_queries.sql   15 business and validation analyses
-docs/KPI_DICTIONARY.md        Numerator, denominator and exclusion rules
-docs/POWER_BI_GUIDE.md        Model, DAX and three-page dashboard specification
-docs/BUSINESS_RECOMMENDATIONS.md
-audit_data.py                 Reproducible validation and output export
-load_mysql.py                 Safe CSV-to-MySQL loader
-app.py                        Optional local Streamlit dashboard
-generate_preview.py           Creates a no-install HTML dashboard snapshot
-outputs/                      Generated metrics and exception queue
+sql_scripts/02_data_quality_audit.sql
+sql_scripts/03_create_final_tables.sql
+sql_scripts/04_business_analysis.sql
 ```
 
-## Reproduce the audit
+Never commit database passwords or `.streamlit/secrets.toml`.
 
-```bash
-python audit_data.py
-```
+## Dataset and reporting limitations
 
-This writes `verified_metrics.csv`, `data_quality_test_results.csv`, and `encounter_exceptions.csv` into `outputs/`.
-
-For an immediate, dependency-light preview, run `python generate_preview.py` and open `outputs/dashboard_preview.html`.
-
+- The dataset is synthetic Kaggle portfolio data, not real patient information.
+- `Paid` is treated as a proxy for collected value because settlement references and receipt dates are unavailable.
+- The strict validation rule treats treatments and bills attached to non-completed appointments as invalid for governed KPI reporting.
+- The Power BI document is retained as an optional implementation guide; Streamlit is the completed interactive dashboard for this repository.

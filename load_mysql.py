@@ -1,6 +1,6 @@
 """Load the five raw CSV files into the MySQL staging tables.
 
-First run ``sql/01_create_staging_tables.sql`` in MySQL Workbench. Then set:
+First run ``sql_scripts/01_create_staging_tables.sql`` in MySQL Workbench. Then set:
 
     HOSPITAL_DB_USER
     HOSPITAL_DB_PASSWORD
@@ -76,7 +76,7 @@ def load_staging_tables(replace: bool = False) -> None:
         if missing:
             raise RuntimeError(
                 "Missing staging tables: " + ", ".join(missing)
-                + ". Run sql/01_create_staging_tables.sql first."
+                + ". Run sql_scripts/01_create_staging_tables.sql first."
             )
 
         for source_name in LOAD_ORDER:
