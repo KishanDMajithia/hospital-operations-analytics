@@ -51,7 +51,92 @@ def apply_visual_style() -> None:
             font-weight: 600;
         }
         [data-testid="stSidebar"] [data-baseweb="select"] * { color: #152D43; }
-        [data-testid="stSidebar"] input { color: #152D43; }
+        [data-testid="stSidebar"] [data-baseweb="select"] svg {
+            color: #475569 !important;
+            fill: #475569 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-baseweb="select"] svg path,
+        [data-testid="stSidebar"] [data-baseweb="select"] svg polyline {
+            fill: #475569 !important;
+            stroke: #475569 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] svg {
+            color: #FFFFFF !important;
+            fill: #FFFFFF !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] svg path,
+        [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] svg polyline {
+            fill: #FFFFFF !important;
+            stroke: #FFFFFF !important;
+        }
+        [data-testid="stSidebar"] [data-baseweb="select"] > div {
+            background: #F8FAFC !important;
+            position: relative;
+        }
+        [data-testid="stSidebar"] [data-baseweb="select"] > div::after {
+            content: "▾";
+            position: absolute;
+            right: .7rem;
+            top: 50%;
+            transform: translateY(-52%);
+            color: #334155 !important;
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1;
+            pointer-events: none;
+            z-index: 5;
+        }
+        [data-testid="stSidebar"] input,
+        [data-testid="stSidebar"] input:focus,
+        [data-testid="stSidebar"] input:active {
+            color: #152D43 !important;
+            -webkit-text-fill-color: #152D43 !important;
+            caret-color: #152D43 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] input::placeholder {
+            color: #64748B !important;
+            -webkit-text-fill-color: #64748B !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] input::-webkit-datetime-edit,
+        [data-testid="stSidebar"] input::-webkit-datetime-edit-fields-wrapper,
+        [data-testid="stSidebar"] input::-webkit-datetime-edit-day-field,
+        [data-testid="stSidebar"] input::-webkit-datetime-edit-month-field,
+        [data-testid="stSidebar"] input::-webkit-datetime-edit-year-field,
+        [data-testid="stSidebar"] input::-webkit-datetime-edit-text {
+            color: #152D43 !important;
+            -webkit-text-fill-color: #152D43 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] {
+            background: #F8FAFC !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input:focus,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input:active {
+            color: #152D43 !important;
+            -webkit-text-fill-color: #152D43 !important;
+            caret-color: #152D43 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input::-webkit-datetime-edit,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input::-webkit-datetime-edit-fields-wrapper,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input::-webkit-datetime-edit-day-field,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input::-webkit-datetime-edit-month-field,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input::-webkit-datetime-edit-year-field,
+        [data-testid="stSidebar"] [data-testid="stDateInput"] input::-webkit-datetime-edit-text {
+            color: #152D43 !important;
+            -webkit-text-fill-color: #152D43 !important;
+            opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stDateInput"] svg {
+            color: #475569 !important;
+            fill: #475569 !important;
+        }
         [data-testid="stSidebar"] button {
             background: rgba(255,255,255,.10);
             border: 1px solid rgba(255,255,255,.22);
