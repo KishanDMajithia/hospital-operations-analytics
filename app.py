@@ -56,21 +56,10 @@ def apply_visual_style() -> None:
             fill: #475569 !important;
             opacity: 1 !important;
         }
-        [data-testid="stSidebar"] [data-baseweb="select"] svg path,
-        [data-testid="stSidebar"] [data-baseweb="select"] svg polyline {
-            fill: #475569 !important;
-            stroke: #475569 !important;
-            opacity: 1 !important;
-        }
         [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] svg {
             color: #FFFFFF !important;
             fill: #FFFFFF !important;
             opacity: 1 !important;
-        }
-        [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] svg path,
-        [data-testid="stSidebar"] [data-baseweb="select"] [data-baseweb="tag"] svg polyline {
-            fill: #FFFFFF !important;
-            stroke: #FFFFFF !important;
         }
         [data-testid="stSidebar"] [data-baseweb="select"] > div {
             background: #F8FAFC !important;
@@ -152,12 +141,14 @@ def apply_visual_style() -> None:
             opacity: 1 !important;
         }
         [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Open"] svg,
-        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Clear all"] svg,
-        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Open"] svg path,
-        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Clear all"] svg path {
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button[aria-label="Clear all"] svg {
             color: #475569 !important;
             fill: #475569 !important;
             opacity: 1 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] button svg path[fill="none"] {
+            fill: none !important;
+            stroke: none !important;
         }
         [data-testid="stSidebar"] button {
             background: rgba(255,255,255,.10);
