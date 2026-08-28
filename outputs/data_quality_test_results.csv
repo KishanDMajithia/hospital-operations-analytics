@@ -1,0 +1,15 @@
+test,passed,exception_count
+Patient primary keys unique,True,0
+Doctor primary keys unique,True,0
+Appointment primary keys unique,True,0
+Treatment primary keys unique,True,0
+Bill primary keys unique,True,0
+Appointment patients exist,True,0
+Appointment doctors exist,True,0
+Treatment appointments exist,True,0
+Bill treatments exist,True,0
+Bill patients exist,True,0
+Appointment and bill patient agree,True,0
+Treatment cost and bill amount agree,True,0
+Encounter dates agree,True,0
+Treatments only follow completed appointments,False,154

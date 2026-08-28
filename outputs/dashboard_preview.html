@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Operations & Revenue Analytics</title>
+<style>
+:root{--ink:#182234;--muted:#667085;--navy:#173a5e;--blue:#2878bd;--red:#b42318;--amber:#b54708}
+*{box-sizing:border-box} body{margin:0;background:#f5f7fa;color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102f4c,#1d5d8f);color:white;padding:30px max(5vw,30px)}
+header h1{margin:0 0 6px;font-size:28px} header p{margin:0;opacity:.82}
+nav{display:flex;gap:8px;padding:16px max(5vw,30px) 0;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:11px 18px;background:#dce7f0;color:#24445f;font-weight:700;cursor:pointer}
+button.active{background:var(--navy);color:white} main{padding:16px max(5vw,30px) 40px}
+.tab{display:none} .tab.active{display:block} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:18px}
+.card,.panel{background:white;border:1px solid #e4e7ec;border-radius:12px;box-shadow:0 2px 8px #1322380b}
+.card{padding:17px} .card span{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.card strong{display:block;font-size:25px;margin-top:7px} .panel{padding:20px;margin-bottom:18px}
+h2{margin:0 0 13px;font-size:18px} .warning{border-left:5px solid var(--amber);background:#fff8ed;padding:14px 16px;margin-bottom:18px;border-radius:8px;color:#7a2e0e}
+.table-wrap{overflow:auto;max-height:540px} table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#edf3f8;color:#344054;text-align:left;position:sticky;top:0} th,td{padding:10px 11px;border-bottom:1px solid #eaecf0;white-space:nowrap}
+tr:hover td{background:#f8fafc} .bar-row{display:grid;grid-template-columns:100px 1fr 210px;gap:12px;align-items:center;margin:13px 0}
+.bar{height:14px;background:#e9eff5;border-radius:20px;overflow:hidden} .bar i{display:block;height:100%;background:linear-gradient(90deg,#4c9ad4,#173a5e);border-radius:20px}
+.note{color:var(--muted);font-size:12px} @media(max-width:700px){.bar-row{grid-template-columns:80px 1fr}.bar-row b{grid-column:2}}
+</style></head><body>
+<header><h1>Hospital Operations & Revenue Analytics</h1><p>Synthetic 2023 portfolio dataset · five connected relational tables</p></header>
+<nav><button class="active" onclick="showTab('ops',this)">Operations</button><button onclick="showTab('rev',this)">Revenue</button><button onclick="showTab('dq',this)">Data Quality</button></nav>
+<main>
+<section id="ops" class="tab active"><div class="cards"><div class="card"><span>Appointments</span><strong>200</strong></div><div class="card"><span>Completion rate</span><strong>23.0%</strong></div><div class="card"><span>No-show rate</span><strong>26.0%</strong></div><div class="card"><span>Cancellation rate</span><strong>25.5%</strong></div><div class="card"><span>Scheduled records</span><strong>51</strong></div></div><div class="panel"><h2>Doctor operational scorecard</h2><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Doctor ID</th>
+      <th>Doctor</th>
+      <th>Specialization</th>
+      <th>Hospital Branch</th>
+      <th>Appointments</th>
+      <th>Completion Rate</th>
+      <th>No-show Rate</th>
+      <th>Cancellation Rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>D005</td>
+      <td>Dr Sarah Taylor</td>
+      <td>Dermatology</td>
+      <td>Central Hospital</td>
+      <td>29</td>
+      <td>13.8%</td>
+      <td>31.0%</td>
+      <td>20.7%</td>
+    </tr>
+    <tr>
+      <td>D009</td>
+      <td>Dr Sarah Smith</td>
+      <td>Pediatrics</td>
+      <td>Central Hospital</td>
+      <td>17</td>
+      <td>17.6%</td>
+      <td>35.3%</td>
+      <td>23.5%</td>
+    </tr>
+    <tr>
+      <td>D006</td>
+      <td>Dr Alex Davis</td>
+      <td>Pediatrics</td>
+      <td>Central Hospital</td>
+      <td>24</td>
+      <td>20.8%</td>
+      <td>25.0%</td>
+      <td>25.0%</td>
+    </tr>
+    <tr>
+      <td>D004</td>
+      <td>Dr David Jones</td>
+      <td>Pediatrics</td>
+      <td>Central Hospital</td>
+      <td>14</td>
+      <td>21.4%</td>
+      <td>35.7%</td>
+      <td>21.4%</td>
+    </tr>
+    <tr>
+      <td>D002</td>
+      <td>Dr Jane Davis</td>
+      <td>Pediatrics</td>
+      <td>Eastside Clinic</td>
+      <td>21</td>
+      <td>23.8%</td>
+      <td>4.8%</td>
+      <td>38.1%</td>
+    </tr>
+    <tr>
+      <td>D001</td>
+      <td>Dr David Taylor</td>
+      <td>Dermatology</td>
+      <td>Westside Clinic</td>
+      <td>25</td>
+      <td>24.0%</td>
+      <td>28.0%</td>
+      <td>28.0%</td>
+    </tr>
+    <tr>
+      <td>D008</td>
+      <td>Dr Linda Brown</td>
+      <td>Dermatology</td>
+      <td>Westside Clinic</td>
+      <td>16</td>
+      <td>25.0%</td>
+      <td>25.0%</td>
+      <td>31.2%</td>
+    </tr>
+    <tr>
+      <td>D010</td>
+      <td>Dr Linda Wilson</td>
+      <td>Oncology</td>
+      <td>Eastside Clinic</td>
+      <td>19</td>
+      <td>26.3%</td>
+      <td>26.3%</td>
+      <td>15.8%</td>
+    </tr>
+    <tr>
+      <td>D003</td>
+      <td>Dr Jane Smith</td>
+      <td>Pediatrics</td>
+      <td>Eastside Clinic</td>
+      <td>22</td>
+      <td>27.3%</td>
+      <td>31.8%</td>
+      <td>18.2%</td>
+    </tr>
+    <tr>
+      <td>D007</td>
+      <td>Dr Robert Davis</td>
+      <td>Oncology</td>
+      <td>Westside Clinic</td>
+      <td>13</td>
+      <td>38.5%</td>
+      <td>15.4%</td>
+      <td>38.5%</td>
+    </tr>
+  </tbody>
+</table></div></div></section>
+<section id="rev" class="tab"><div class="warning"><b>Governance warning:</b> raw bills include scheduled, cancelled and no-show appointments. Valid-encounter KPIs should drive decisions.</div><div class="cards"><div class="card"><span>Raw billed</span><strong>₹551,249.85</strong></div><div class="card"><span>Raw paid</span><strong>₹173,424.90</strong></div><div class="card"><span>Raw collection</span><strong>31.5%</strong></div><div class="card"><span>Valid billed</span><strong>₹124,100.46</strong></div><div class="card"><span>Valid paid</span><strong>₹31,063.27</strong></div><div class="card"><span>Valid collection</span><strong>25.0%</strong></div></div><div class="panel"><h2>Billed value by appointment status</h2><div class="bar-row"><label>Cancelled</label><div class="bar"><i style="width:25.5%"></i></div><b>51 · ₹152,044.88</b></div><div class="bar-row"><label>Completed</label><div class="bar"><i style="width:23.0%"></i></div><b>46 · ₹124,100.46</b></div><div class="bar-row"><label>No-show</label><div class="bar"><i style="width:26.0%"></i></div><b>52 · ₹142,677.81</b></div><div class="bar-row"><label>Scheduled</label><div class="bar"><i style="width:25.5%"></i></div><b>51 · ₹132,426.70</b></div></div></section>
+<section id="dq" class="tab"><div class="cards"><div class="card"><span>Strict DQ pass rate</span><strong>23.0%</strong></div><div class="card"><span>Invalid encounters</span><strong>154</strong></div><div class="card"><span>Invalid billed value</span><strong>₹427,149.39</strong></div><div class="card"><span>Mismatch records</span><strong>0</strong></div><div class="card"><span>Orphan records</span><strong>0</strong></div></div><div class="panel"><h2>Exception queue — first 20 of 154</h2><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Appointment ID</th>
+      <th>Appointment Date</th>
+      <th>Doctor ID</th>
+      <th>Hospital Branch</th>
+      <th>Status</th>
+      <th>Treatment ID</th>
+      <th>Bill ID</th>
+      <th>Amount</th>
+      <th>Payment Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A041</td>
+      <td>01-01-2023</td>
+      <td>D001</td>
+      <td>Westside Clinic</td>
+      <td>No-show</td>
+      <td>T041</td>
+      <td>B041</td>
+      <td>₹3,349.18</td>
+      <td>Paid</td>
+    </tr>
+    <tr>
+      <td>A162</td>
+      <td>01-01-2023</td>
+      <td>D004</td>
+      <td>Central Hospital</td>
+      <td>No-show</td>
+      <td>T162</td>
+      <td>B162</td>
+      <td>₹2,212.80</td>
+      <td>Paid</td>
+    </tr>
+    <tr>
+      <td>A056</td>
+      <td>02-01-2023</td>
+      <td>D004</td>
+      <td>Central Hospital</td>
+      <td>Scheduled</td>
+      <td>T056</td>
+      <td>B056</td>
+      <td>₹4,201.76</td>
+      <td>Paid</td>
+    </tr>
+    <tr>
+      <td>A155</td>
+      <td>03-01-2023</td>
+      <td>D001</td>
+      <td>Westside Clinic</td>
+      <td>Cancelled</td>
+      <td>T155</td>
+      <td>B155</td>
+      <td>₹2,736.34</td>
+      <td>Failed</td>
+    </tr>
+    <tr>
+      <td>A146</td>
+      <td>05-01-2023</td>
+      <td>D006</td>
+      <td>Central Hospital</td>
+      <td>No-show</td>
+      <td>T146</td>
+      <td>B146</td>
+      <td>₹894.39</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A081</td>
+      <td>06-01-2023</td>
+      <td>D007</td>
+      <td>Westside Clinic</td>
+      <td>Cancelled</td>
+      <td>T081</td>
+      <td>B081</td>
+      <td>₹3,729.19</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A180</td>
+      <td>07-01-2023</td>
+      <td>D008</td>
+      <td>Westside Clinic</td>
+      <td>Cancelled</td>
+      <td>T180</td>
+      <td>B180</td>
+      <td>₹3,228.14</td>
+      <td>Paid</td>
+    </tr>
+    <tr>
+      <td>A036</td>
+      <td>08-01-2023</td>
+      <td>D003</td>
+      <td>Eastside Clinic</td>
+      <td>No-show</td>
+      <td>T036</td>
+      <td>B036</td>
+      <td>₹4,833.17</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A112</td>
+      <td>11-01-2023</td>
+      <td>D010</td>
+      <td>Eastside Clinic</td>
+      <td>No-show</td>
+      <td>T112</td>
+      <td>B112</td>
+      <td>₹2,593.43</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A166</td>
+      <td>12-01-2023</td>
+      <td>D010</td>
+      <td>Eastside Clinic</td>
+      <td>No-show</td>
+      <td>T166</td>
+      <td>B166</td>
+      <td>₹4,055.14</td>
+      <td>Failed</td>
+    </tr>
+    <tr>
+      <td>A015</td>
+      <td>15-01-2023</td>
+      <td>D004</td>
+      <td>Central Hospital</td>
+      <td>No-show</td>
+      <td>T015</td>
+      <td>B015</td>
+      <td>₹956.39</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A061</td>
+      <td>15-01-2023</td>
+      <td>D005</td>
+      <td>Central Hospital</td>
+      <td>No-show</td>
+      <td>T061</td>
+      <td>B061</td>
+      <td>₹2,532.95</td>
+      <td>Paid</td>
+    </tr>
+    <tr>
+      <td>A048</td>
+      <td>16-01-2023</td>
+      <td>D009</td>
+      <td>Central Hospital</td>
+      <td>Cancelled</td>
+      <td>T048</td>
+      <td>B048</td>
+      <td>₹3,249.41</td>
+      <td>Failed</td>
+    </tr>
+    <tr>
+      <td>A178</td>
+      <td>17-01-2023</td>
+      <td>D007</td>
+      <td>Westside Clinic</td>
+      <td>Cancelled</td>
+      <td>T178</td>
+      <td>B178</td>
+      <td>₹4,652.41</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A082</td>
+      <td>20-01-2023</td>
+      <td>D008</td>
+      <td>Westside Clinic</td>
+      <td>Scheduled</td>
+      <td>T082</td>
+      <td>B082</td>
+      <td>₹3,615.96</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A103</td>
+      <td>24-01-2023</td>
+      <td>D005</td>
+      <td>Central Hospital</td>
+      <td>Cancelled</td>
+      <td>T103</td>
+      <td>B103</td>
+      <td>₹3,428.95</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A071</td>
+      <td>26-01-2023</td>
+      <td>D006</td>
+      <td>Central Hospital</td>
+      <td>Scheduled</td>
+      <td>T071</td>
+      <td>B071</td>
+      <td>₹2,960.14</td>
+      <td>Paid</td>
+    </tr>
+    <tr>
+      <td>A151</td>
+      <td>28-01-2023</td>
+      <td>D002</td>
+      <td>Eastside Clinic</td>
+      <td>Scheduled</td>
+      <td>T151</td>
+      <td>B151</td>
+      <td>₹2,512.41</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>A092</td>
+      <td>30-01-2023</td>
+      <td>D001</td>
+      <td>Westside Clinic</td>
+      <td>Scheduled</td>
+      <td>T092</td>
+      <td>B092</td>
+      <td>₹1,363.40</td>
+      <td>Failed</td>
+    </tr>
+    <tr>
+      <td>A140</td>
+      <td>05-02-2023</td>
+      <td>D005</td>
+      <td>Central Hospital</td>
+      <td>No-show</td>
+      <td>T140</td>
+      <td>B140</td>
+      <td>₹4,019.13</td>
+      <td>Pending</td>
+    </tr>
+  </tbody>
+</table></div><p class="note">The complete queue is available in outputs/encounter_exceptions.csv.</p></div></section>
+</main>
+<script>function showTab(id,el){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('button').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');el.classList.add('active')}</script>
+</body></html>

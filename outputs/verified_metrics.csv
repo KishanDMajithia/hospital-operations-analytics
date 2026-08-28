@@ -1,0 +1,13 @@
+metric,value
+total_appointments,200.0
+completed_appointments,46.0
+completion_rate,0.23
+no_show_rate,0.26
+cancellation_rate,0.255
+raw_billed_value,551249.8500000001
+raw_paid_value,173424.90000000002
+raw_collection_rate,0.31460307880355887
+valid_billed_value,124100.45999999999
+valid_paid_value,31063.270000000004
+valid_collection_rate,0.25030745252676745
+non_completed_encounters_with_treatment_and_bill,154.0
