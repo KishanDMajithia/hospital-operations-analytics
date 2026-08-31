@@ -151,7 +151,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Windows users can subsequently launch the dashboard using `Open_Dashboard.bat`.
+
 
 ## Reproduce the data-quality audit
 
