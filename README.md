@@ -133,7 +133,6 @@ hospital-operations-analytics/
 ├── audit_data.py
 ├── generate_preview.py
 ├── load_mysql.py
-├── Open_Dashboard.bat
 ├── requirements.txt
 └── README.md
 ```
@@ -143,7 +142,7 @@ hospital-operations-analytics/
 Python 3.12 is recommended.
 
 ```powershell
-git clone https://github.com/Kruze-13/hospital-operations-analytics.git
+git clone https://github.com/KishanDMajithia/hospital-operations-analytics.git
 cd hospital-operations-analytics
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
